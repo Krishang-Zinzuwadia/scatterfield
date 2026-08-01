@@ -14,10 +14,10 @@ export type CanvasBindings = {
 export function getCanvasBindings(): CanvasBindings {
   const bindings = env as unknown as Partial<CanvasBindings>;
   if (!bindings.DB) {
-    throw new Error("Canvas database binding is unavailable.");
+    throw new Error("Scatterfield database binding is unavailable.");
   }
   if (!bindings.FILES) {
-    throw new Error("Canvas file storage binding is unavailable.");
+    throw new Error("Scatterfield file storage binding is unavailable.");
   }
   return bindings as CanvasBindings;
 }
