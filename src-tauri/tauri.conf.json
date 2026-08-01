@@ -1,0 +1,53 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Scatterfield",
+  "mainBinaryName": "Scatterfield",
+  "version": "0.1.0",
+  "identifier": "app.scatterfield.workspace",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:3000",
+    "frontendDist": "shell"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Scatterfield",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 900,
+        "minHeight": 620,
+        "center": true,
+        "decorations": true,
+        "dragDropEnabled": true,
+        "fullscreen": false,
+        "maximized": false,
+        "resizable": true,
+        "visible": true
+      }
+    ],
+    "security": {
+      "capabilities": ["desktop"],
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' asset: http://asset.localhost blob: data:; connect-src 'self' ipc: http://ipc.localhost; font-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'",
+      "freezePrototype": true
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Productivity",
+    "publisher": "Scatterfield",
+    "shortDescription": "A local-first spatial workspace for notes and files.",
+    "longDescription": "Drop notes, links, images, and arbitrary files onto an infinite canvas, then access the same workspace across devices.",
+    "createUpdaterArtifacts": false
+  },
+  "plugins": {
+    "deep-link": {
+      "desktop": {
+        "schemes": ["canvas"]
+      }
+    }
+  }
+}

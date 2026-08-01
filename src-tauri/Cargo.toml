@@ -1,0 +1,28 @@
+[package]
+name = "scatterfield-desktop"
+version = "0.1.0"
+description = "Native desktop shell for the Scatterfield spatial workspace"
+authors = ["Scatterfield contributors"]
+edition = "2021"
+rust-version = "1.77.2"
+
+[lib]
+name = "canvas_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.6.3", features = [] }
+
+[dependencies]
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.151"
+tauri = { version = "2.11.5", features = [] }
+tauri-plugin-deep-link = "2.4.9"
+tauri-plugin-dialog = "2.7.2"
+tauri-plugin-fs = "2.5.1"
+tauri-plugin-notification = "2.3.3"
+tauri-plugin-opener = "2.5.4"
+tauri-plugin-persisted-scope = "2.3.7"
+tauri-plugin-single-instance = { version = "2.4.3", features = ["deep-link"] }
+tauri-plugin-updater = "2.10.1"
+tauri-plugin-window-state = "2.4.1"
