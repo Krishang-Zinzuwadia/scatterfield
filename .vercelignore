@@ -1,0 +1,10 @@
+.git
+.vinext
+.next
+node_modules
+mobile
+src-tauri
+output
+.playwright-cli
+coverage
+*.tsbuildinfo
