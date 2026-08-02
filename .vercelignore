@@ -14,6 +14,8 @@ drizzle
 examples
 tests
 worker
+vite.config.ts
+vitest.config.ts
 .playwright-cli
 coverage
 *.tsbuildinfo
