@@ -17,13 +17,31 @@ Try Expo Go first. Every runtime package in this app is Expo Go-compatible; no c
 
 Set `EXPO_PUBLIC_CANVAS_API_URL` to the reachable web/backend origin. A physical phone cannot reach the development machine through `localhost`; use the machine's private-network address, for example `http://192.168.1.20:3000`.
 
+## Builds
+
+The mobile source lives in `mobile/`. For day-to-day development, run it through Expo with `npx expo start` as shown above.
+
+To produce a local Android release APK from a machine with the Android SDK and a compatible JDK:
+
+```powershell
+cd mobile
+npx expo prebuild --platform android --clean --no-install
+Push-Location android
+.\gradlew.bat assembleRelease --no-daemon
+Pop-Location
+```
+
+The APK is written to `mobile/android/app/build/outputs/apk/release/app-release.apk`. When a downloadable build is published, it will appear on the [Scatterfield GitHub Releases page](https://github.com/Krishang-Zinzuwadia/scatterfield/releases); the presence of source code alone does not mean a release has been published.
+
+An iOS IPA requires macOS/Xcode or EAS Build, plus Apple Developer credentials. It cannot be produced by the local Windows build above.
+
 ## Implemented mobile flows
 
 - Secure token/server setup with credentials stored in SecureStore on iOS and Android.
 - Native tab and stack navigation with focused search, workspace, capture, and file-detail routes.
 - Recent workspace access and a compact canvas with two-finger pan, pinch zoom, selection, long-press open, plus an accessible list view.
 - Global cached search across object names, note text, links, file names, and tags.
-- One-screen note, link, and document-picker capture. `canvas://capture?url=...` and `canvas://capture?text=...` are share-friendly deep links.
+- One-screen note, link, and document-picker capture. `scatterfield://capture?url=...` and `scatterfield://capture?text=...` are share-friendly deep links.
 - Offline note/link queue with optimistic cached placement and idempotent replay against the latest account-state version.
 - Multipart uploads with SHA-256 hashing, confirmed-part resume, deduplication handling, and persistent status.
 - Range-resumable downloads written in chunks, SHA-256 verification, local availability reporting, and native sharing.
@@ -40,4 +58,3 @@ Expo Go cannot install an iOS Share Extension or Android share-target manifest e
 ## Structure
 
 `src/app` contains route files only. Screen bodies live in `src/screens`, shared UI in `src/components`, API contracts in `src/api`, and local-first queues/providers in `src/state`.
-

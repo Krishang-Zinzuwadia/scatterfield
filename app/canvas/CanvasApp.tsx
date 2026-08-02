@@ -17,6 +17,7 @@ import {
   Command,
   Copy,
   Download,
+  DraftingCompass,
   ExternalLink,
   File,
   FileArchive,
@@ -45,6 +46,7 @@ import {
   MoreHorizontal,
   MousePointer2,
   Network,
+  NotebookPen,
   PanelLeftClose,
   PanelLeftOpen,
   PanelRightClose,
@@ -58,9 +60,9 @@ import {
   SendToBack,
   Settings,
   Share2,
+  Shapes,
   ShieldCheck,
   Smartphone,
-  Sparkles,
   Star,
   StickyNote,
   Sun,
@@ -71,6 +73,7 @@ import {
   Ungroup,
   Unlink,
   UploadCloud,
+  Waypoints,
   Wifi,
   X,
   ZoomIn,
@@ -2058,7 +2061,7 @@ function WorkspaceBar({
     <header className="workspace-bar">
       <div className="workspace-bar-start">
         <button className="icon-button mobile-only" onClick={onMenu} aria-label="Open navigation"><Menu size={19} /></button>
-        <div className="brand-mark" aria-label="Scatterfield">S</div>
+        <div className="brand-mark" aria-label="Scatterfield"><ScatterfieldMark /></div>
         <button className="icon-button desktop-only" onClick={onToggleSidebar} aria-label={sidebarOpen ? "Collapse sidebar" : "Expand sidebar"}>
           {sidebarOpen ? <PanelLeftClose size={18} /> : <PanelLeftOpen size={18} />}
         </button>
@@ -2353,13 +2356,13 @@ function CanvasUtilityBar({ activeTool, zoom, onTool, onZoomIn, onZoomOut, onFit
         <button className={activeTool === "select" ? "active" : ""} onClick={() => onTool("select")} aria-label="Select tool" data-tooltip="Select · V"><MousePointer2 size={17} /></button>
         <button className={activeTool === "hand" ? "active" : ""} onClick={() => onTool("hand")} aria-label="Hand tool" data-tooltip="Hand · H"><HandIcon /></button>
         <span className="tool-divider" />
-        <button className={activeTool === "note" ? "active" : ""} onClick={() => onTool("note")} aria-label="Note tool" data-tooltip="Note · N"><StickyNote size={17} /></button>
-        <button className={activeTool === "file" ? "active" : ""} onClick={() => onTool("file")} aria-label="File tool" data-tooltip="File · U"><File size={17} /></button>
+        <button className={activeTool === "note" ? "active" : ""} onClick={() => onTool("note")} aria-label="Note tool" data-tooltip="Note · N"><NotebookPen size={17} /></button>
+        <button className={activeTool === "file" ? "active" : ""} onClick={() => onTool("file")} aria-label="File tool" data-tooltip="File · U"><UploadCloud size={17} /></button>
         <button className={activeTool === "link" ? "active" : ""} onClick={() => onTool("link")} aria-label="Link tool" data-tooltip="Link"><Link2 size={17} /></button>
         <button className={activeTool === "region" ? "active" : ""} onClick={() => onTool("region")} aria-label="Region tool" data-tooltip="Region"><Frame size={17} /></button>
-        <button className={activeTool === "connector" ? "active" : ""} onClick={() => onTool("connector")} aria-label="Connector tool" data-tooltip="Connector"><Network size={17} /></button>
+        <button className={activeTool === "connector" ? "active" : ""} onClick={() => onTool("connector")} aria-label="Connector tool" data-tooltip="Connector"><Waypoints size={17} /></button>
         <span className="tool-divider" />
-        <button className="tool-more" onClick={onAdd} aria-label="More objects" data-tooltip="More objects"><Plus size={17} /></button>
+        <button className="tool-more" onClick={onAdd} aria-label="More objects" data-tooltip="More objects"><Shapes size={17} /></button>
       </nav>
       <div className="canvas-utility-bar" role="toolbar" aria-label="History and zoom">
         <button onClick={onUndo} disabled={!canUndo} aria-label="Undo"><Undo2 size={16} /></button>
@@ -2378,6 +2381,21 @@ function HandIcon() {
   return (
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M8.4 11V5.9a1.5 1.5 0 0 1 3 0v4.2-5.4a1.5 1.5 0 0 1 3 0v5.5-4.1a1.5 1.5 0 0 1 3 0v5-2.3a1.5 1.5 0 0 1 3 0v4.5c0 4.7-3 7.7-7.3 7.7h-.7c-2.2 0-4.2-1-5.6-2.7L3.6 14.4a1.6 1.6 0 0 1 2.3-2.2L8.4 14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function ScatterfieldMark() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="5" cy="6" r="1.4" fill="currentColor" />
+      <circle cx="8.5" cy="4" r="1" fill="currentColor" opacity=".72" />
+      <circle cx="4" cy="10" r=".9" fill="currentColor" opacity=".58" />
+      <path d="M7 17.5c0-4.5 8.6-3.2 8.6-7.6 0-1.8-1-3-2.7-3.5" stroke="#d87855" strokeWidth="2.2" strokeLinecap="round" />
+      <rect x="14" y="14" width="3" height="3" rx=".8" fill="currentColor" />
+      <rect x="18" y="14" width="2" height="2" rx=".55" fill="currentColor" opacity=".72" />
+      <rect x="14" y="18" width="2" height="2" rx=".55" fill="currentColor" opacity=".72" />
+      <rect x="17" y="17" width="3" height="3" rx=".8" fill="currentColor" />
     </svg>
   );
 }
@@ -2630,7 +2648,7 @@ function SettingsView({ theme, onTheme, state }: { theme: "light" | "dark"; onTh
 function SettingToggle({ label, description, checked = false }: { label: string; description: string; checked?: boolean }) { const [enabled, setEnabled] = useState(checked); return <button className="setting-toggle" onClick={() => setEnabled((value) => !value)}><span><strong>{label}</strong><small>{description}</small></span><i className={enabled ? "enabled" : ""}><b /></i></button>; }
 
 function OnboardingCard({ onDismiss, onUpload }: { onDismiss: () => void; onUpload: () => void }) {
-  return <aside className="onboarding-card"><button className="onboarding-close" onClick={onDismiss} aria-label="Dismiss onboarding"><X size={14} /></button><div className="onboarding-glyph"><Sparkles size={16} /></div><span className="onboarding-kicker">A FRESH CANVAS</span><h3>Put the first piece down.</h3><p>Drop a file, choose a tool, or double-click anywhere to start a note.</p><div className="onboarding-shortcuts"><span><kbd>Space</kbd> drag to move</span><span><kbd>N</kbd> quick note</span></div><footer><button onClick={onUpload}><UploadCloud size={14} /> Add a file</button><button onClick={onDismiss}>Start exploring</button></footer></aside>;
+  return <aside className="onboarding-card"><button className="onboarding-close" onClick={onDismiss} aria-label="Dismiss onboarding"><X size={14} /></button><div className="onboarding-glyph"><DraftingCompass size={16} /></div><span className="onboarding-kicker">START HERE</span><h3>Put the first piece down.</h3><p>Drop a file, choose a tool, or double-click anywhere to start a note.</p><div className="onboarding-shortcuts"><span><kbd>Space</kbd> drag to move</span><span><kbd>N</kbd> quick note</span></div><footer><button onClick={onUpload}><UploadCloud size={14} /> Add a file</button><button onClick={onDismiss}>Start exploring</button></footer></aside>;
 }
 
 function EmptyCanvas({ onNote, onUpload }: { onNote: () => void; onUpload: () => void }) { return <div className="empty-canvas"><div className="empty-orbit"><Plus size={24} /></div><h2>This canvas is ready.</h2><p>Drop files, paste a link, or double-click anywhere to add a note.</p><div><button onClick={onUpload}><UploadCloud size={15} /> Add a file</button><button onClick={onNote}><StickyNote size={15} /> Create a note</button></div></div>; }

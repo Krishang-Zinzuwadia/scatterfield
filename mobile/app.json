@@ -5,21 +5,19 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "canvas",
+    "scheme": "scatterfield",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon",
-      "bundleIdentifier": "app.canvas.mobile",
+      "icon": "./assets/images/icon.png",
+      "bundleIdentifier": "app.scatterfield.mobile",
       "supportsTablet": true
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#F2F0FF",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "backgroundColor": "#F6F3EB",
+        "foregroundImage": "./assets/images/android-icon-foreground.png"
       },
-      "package": "app.canvas.mobile",
+      "package": "app.scatterfield.mobile",
       "predictiveBackGestureEnabled": true,
       "softwareKeyboardLayoutMode": "resize"
     },
@@ -41,9 +39,9 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#F8F7F2",
+          "backgroundColor": "#F6F3EB",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "imageWidth": 180
         }
       ]
     ],

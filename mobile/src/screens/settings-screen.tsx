@@ -165,7 +165,7 @@ function initials(value?: string) {
 const styles = StyleSheet.create({
   content: { gap: 25, paddingHorizontal: 18, paddingTop: 12, paddingBottom: 46, maxWidth: 720, width: "100%", alignSelf: "center" },
   accountCard: { flexDirection: "row", alignItems: "center", gap: 14, padding: 16, borderRadius: 19, borderCurve: "continuous", backgroundColor: colors.elevatedBackground, borderWidth: 1, borderColor: colors.separator },
-  avatar: { width: 52, height: 52, borderRadius: 18, borderCurve: "continuous", alignItems: "center", justifyContent: "center", backgroundColor: colors.accentSoft, borderWidth: 1, borderColor: "#bbb8ed", transform: [{ rotate: "-3deg" }] },
+  avatar: { width: 52, height: 52, borderRadius: 18, borderCurve: "continuous", alignItems: "center", justifyContent: "center", backgroundColor: colors.accentSoft, borderWidth: 1, borderColor: "#d9b9aa", transform: [{ rotate: "-3deg" }] },
   avatarText: { color: colors.accent, fontSize: 17, fontWeight: "900" },
   accountCopy: { flex: 1, gap: 2 },
   accountName: { color: colors.label, fontSize: 17, fontWeight: "800" },

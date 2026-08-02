@@ -45,7 +45,7 @@ export const colors = {
   blue: Platform.select({
     ios: Color.ios.systemBlue,
     android: Color.android.dynamic.primary,
-    default: "#6965db",
+    default: "#55759d",
   })!,
   red: Platform.select({
     ios: Color.ios.systemRed,
@@ -65,10 +65,9 @@ export const colors = {
   canvas: "#f8f9fa",
   canvasDot: "#d4d6da",
   ink: "#23252a",
-  accent: "#6965db",
-  accentSoft: "#ecebfd",
+  accent: "#b95738",
+  accentSoft: "#f5e7e0",
   coral: "#f08c62",
   mint: "#dcefe3",
   paper: "#fffdf7",
 } as const;
-
